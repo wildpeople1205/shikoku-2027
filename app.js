@@ -227,20 +227,17 @@
 
   function renderCountdown() {
     const el = document.getElementById("countdown-pill");
+    if (!el) return;
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const start = new Date(2027, 0, 6);
-    const end = new Date(2027, 0, 13);
     const diffStart = Math.round((start - today) / 86400000);
-    const diffEnd = Math.round((end - today) / 86400000);
 
     if (diffStart > 0) {
-      el.textContent = `距離出發還有 ${diffStart} 天（1/6 啟程）`;
-    } else if (diffEnd >= 0) {
-      const currentDay = Math.abs(diffStart) + 1;
-      el.textContent = `旅途進行中・Day ${currentDay} / 8`;
+      el.style.display = "";
+      el.textContent = `距出發 ${diffStart} 天（1/6 啟程）`;
     } else {
-      el.textContent = "2027 四國家族旅・美好回憶";
+      el.style.display = "none";
     }
   }
 
@@ -257,13 +254,11 @@
 
   function jumpToDay(dayNum) {
     activeDay = Number(dayNum);
-    activeStoryRegion = ILLUS ? ILLUS.dayToRegion(activeDay) : "takamatsu";
     activeTimelineCategory = "all";
     editingEventId = null;
     showAddEventForm = false;
     switchTab("daily");
     renderDailyTab();
-    renderStorybookHero();
   }
 
   // 每日自動更新匯率（一天最多抓一次）
@@ -283,7 +278,6 @@
         updateConverterFromJpy();
         renderCostsSummary();
         renderExpenses();
-        renderStorybookHero();
       }
     } catch (_) {
       // 離線或 API 暫時無法連線時沿用快取或預設值
@@ -316,7 +310,6 @@
       if (Object.keys(regions).length) {
         state.weatherCache = { date: today, regions };
         saveState();
-        renderStorybookHero();
         renderOverviewDays();
         renderDailyTab();
       }
@@ -365,71 +358,10 @@
     return { ...dayData.weather, condition: "sunny" };
   }
 
-  function renderStorybookHero() {
-    if (!ILLUS) return;
-    const region = ILLUS.regions[activeStoryRegion] || ILLUS.regions.takamatsu;
-    const liveW = getLiveWeatherForRegion(region.id);
-    const displayCondition = activeWeatherPreview === "auto" ? liveW.condition : activeWeatherPreview;
-    const showPlane = region.id === "takamatsu";
-
-    document.getElementById("storybook-region-title").textContent = `${region.name}（${region.daysLabel}）`;
-    document.getElementById("storybook-region-sub").textContent = region.subtitle;
-    document.getElementById("storybook-svg-wrap").innerHTML = ILLUS.renderScene(
-      region.id,
-      displayCondition,
-      showPlane
-    );
-
-    document.querySelectorAll("#storybook-region-tabs .chip").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.region === region.id);
-    });
-    document.querySelectorAll("#storybook-weather-tabs .chip").forEach((btn) => {
-      btn.classList.toggle("is-active", btn.dataset.wmode === activeWeatherPreview);
-    });
-
-    const fxLabel = state.fxUpdatedDate
-      ? `1 JPY ≈ ${state.fxRate} TWD（${state.fxUpdatedDate} 更新）`
-      : `1 JPY ≈ ${state.fxRate} TWD（預設參考）`;
-
-    const modeText =
-      activeWeatherPreview === "auto"
-        ? `${liveW.label}・${liveW.tempText}`
-        : activeWeatherPreview === "sunny"
-          ? "晴天光芒動畫預覽"
-          : activeWeatherPreview === "cloudy"
-            ? "陰天飄雲動畫預覽"
-            : "雨天落雨動畫預覽";
-
-    document.getElementById("storybook-live-info").innerHTML = `
-      <div class="live-stat-row">
-        <div class="live-stat-box">
-          <div class="muted" style="font-size:0.76rem;">當區即時天氣（${escapeHtml(liveW.source)}）</div>
-          <strong style="font-size:1.05rem;">${escapeHtml(modeText)}</strong>
-        </div>
-        <div class="live-stat-box">
-          <div class="muted" style="font-size:0.76rem;">今日日圓匯率（每日自動更新）</div>
-          <strong style="font-size:0.96rem;">${escapeHtml(fxLabel)}</strong>
-        </div>
-        <div class="live-stat-box">
-          <div class="muted" style="font-size:0.76rem;">地標繪本導覽</div>
-          <div style="font-size:0.84rem; color:var(--ink);">點擊上方區域標籤可切換四國四大區域插畫，或切換晴／陰／雨查看動態天氣圖層！</div>
-        </div>
-      </div>
-      <button type="button" class="btn-primary btn-sm" id="btn-jump-region-day">
-        前往此區行程明細 →
-      </button>
-    `;
-
-    document.getElementById("btn-jump-region-day").addEventListener("click", () => {
-      const targetDay =
-        region.id === "takamatsu" ? 1 : region.id === "kotohira" ? 4 : region.id === "kochi" ? 5 : 6;
-      jumpToDay(targetDay);
-    });
-  }
+  function renderStorybookHero() {}
 
   // TAB 1: 總覽與互動地圖
   function renderOverviewHeader() {
-    document.getElementById("trip-principles").textContent = DATA.meta.principles;
     document.getElementById("link-main-drive").href = DATA.meta.googleMapsLinks.mainDrive;
     document.getElementById("link-shodoshima-drive").href = DATA.meta.googleMapsLinks.shodoshima;
 
@@ -1584,20 +1516,6 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    document.querySelectorAll("#storybook-region-tabs .chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeStoryRegion = btn.dataset.region;
-        renderStorybookHero();
-      });
-    });
-
-    document.querySelectorAll("#storybook-weather-tabs .chip").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        activeWeatherPreview = btn.dataset.wmode;
-        renderStorybookHero();
-      });
-    });
-
     document.querySelectorAll("#mustbuy-region-filters .chip").forEach((btn) => {
       btn.addEventListener("click", () => {
         activeMustBuyRegion = btn.dataset.mbRegion;
@@ -1702,7 +1620,7 @@
     function applyFontSize() {
       const isLarge = state.fontSize === "large";
       document.documentElement.classList.toggle("font-large", isLarge);
-      fontBtn.textContent = isLarge ? "字級：放大 ✓" : "字級：標準";
+      fontBtn.textContent = isLarge ? "大字 ✓" : "大字";
     }
     applyFontSize();
     fontBtn.addEventListener("click", () => {
