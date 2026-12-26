@@ -2385,3 +2385,21 @@ html.font-large {
     grid-column: 1 / -1;
   }
 }
+
+.sync-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--ink-muted);
+}
+
+.sync-pill.is-online {
+  background: var(--sage-soft);
+  border-color: rgba(75, 110, 82, 0.3);
+  color: var(--sage);
+}
