@@ -87,11 +87,17 @@
           </span>
           <span>住宿 &amp; 租車憑證</span>
         </button>
+        <button type="button" class="nav-tab" data-tab="budget">
+          <span class="nav-badge badge-pastel-gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="hand-icon"><circle cx="12" cy="12" r="8.5"/><path d="M9 8.5l3 3.5 3-3.5M12 12v5M9.5 14h5"/></svg>
+          </span>
+          <span>記帳 &amp; 匯率</span>
+        </button>
         <button type="button" class="nav-tab" data-tab="planner">
           <span class="nav-badge badge-pastel-lav" aria-hidden="true">
             <svg viewBox="0 0 24 24" class="hand-icon"><path d="M4 7.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4v-2z"/><path d="M10 5.5v13M14 10.5l1.5 1.5 3-3"/></svg>
           </span>
-          <span>票券・待辦 &amp; 費用</span>
+          <span>票券・待辦</span>
         </button>
       </nav>
     </div>
@@ -354,7 +360,91 @@
       <div id="cars-grid" class="bookings-grid"></div>
     </section>
 
-    <!-- TAB 5: 票券預約・待辦清單 & 費用換算 -->
+    <!-- TAB 5: 記帳 & 匯率（獨立高頻區） -->
+    <section id="tab-budget" class="tab-panel">
+      <div class="budget-stack">
+        <!-- 1. 最上方：極速現場記帳 -->
+        <section class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>現場記帳隨手記</h3>
+              <p class="muted">旅途中即時記錄餐飲、停車過路、門票與伴手禮，自動加總與 4 人均分</p>
+            </div>
+            <button type="button" class="btn-outline btn-sm" id="btn-copy-expenses">
+              📋 複製明細貼 LINE
+            </button>
+          </div>
+
+          <form id="expense-add-form" class="expense-form-v2">
+            <input type="text" id="exp-title" placeholder="品項名稱（如：骨付鳥晚餐）" required />
+            <input type="number" id="exp-amount" inputmode="numeric" placeholder="日圓 ¥" min="1" required />
+            <select id="exp-cat" aria-label="消費分類">
+              <option value="餐飲">🍜 餐飲</option>
+              <option value="交通停車">🚗 交通停車</option>
+              <option value="門票體驗">🎫 門票體驗</option>
+              <option value="伴手禮">🛍️ 伴手禮</option>
+              <option value="其他">📌 其他</option>
+            </select>
+            <select id="exp-day" aria-label="天數">
+              <option value="Day 1">Day 1</option>
+              <option value="Day 2">Day 2</option>
+              <option value="Day 3">Day 3</option>
+              <option value="Day 4">Day 4</option>
+              <option value="Day 5">Day 5</option>
+              <option value="Day 6">Day 6</option>
+              <option value="Day 7">Day 7</option>
+              <option value="Day 8">Day 8</option>
+            </select>
+            <button type="submit" class="btn-primary btn-sm">記一筆</button>
+          </form>
+
+          <div id="expense-total" class="expense-total-banner"></div>
+          <ul id="expense-list" class="expense-list" style="margin-top:12px;"></ul>
+        </section>
+
+        <!-- 2. 中間：即時日圓 ↔ 台幣換算 -->
+        <section class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>即時日圓 ↔ 台幣換算（4 人分攤）</h3>
+              <p id="fx-rate-source" class="muted">每日自動更新匯率，逛街點餐秒算台幣</p>
+            </div>
+            <label class="rate-input-wrap">
+              <span>1 JPY ≈</span>
+              <input type="number" id="fx-rate" step="0.0001" min="0.1" max="0.5" value="0.215" />
+              <span>TWD</span>
+            </label>
+          </div>
+
+          <div class="converter-box">
+            <div class="conv-field">
+              <label for="conv-jpy">日圓（¥ JPY）</label>
+              <input type="number" id="conv-jpy" inputmode="numeric" value="10000" min="0" step="100" />
+            </div>
+            <div class="conv-arrow" aria-hidden="true">⇄</div>
+            <div class="conv-field">
+              <label for="conv-twd">台幣（NT$ TWD）</label>
+              <input type="number" id="conv-twd" inputmode="numeric" value="2150" min="0" step="10" />
+            </div>
+          </div>
+          <div id="conv-per-person" class="conv-per-person"></div>
+        </section>
+
+        <!-- 3. 最下方：可收合的行前已預訂固定費用 -->
+        <details class="card booked-details">
+          <summary class="booked-summary">
+            <span>已預訂固定費用總覽（機票・住宿・租車・預估過路費）</span>
+            <span class="badge badge-indigo">點擊展開明細</span>
+          </summary>
+          <div style="margin-top: 14px;">
+            <div id="booked-costs-table" class="costs-table"></div>
+            <div id="booked-costs-summary" class="costs-summary"></div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- TAB 6: 票券預約 & 行前待辦 -->
     <section id="tab-planner" class="tab-panel">
       <section class="card" style="margin-bottom: 20px;">
         <div class="card-header-row">
@@ -367,100 +457,28 @@
         <div id="tickets-grid" class="tickets-grid"></div>
       </section>
 
-      <div class="planner-grid">
-        <!-- 左：行前待確認與家族待辦 -->
-        <section class="card">
-          <div class="card-header-row">
-            <div>
-              <h3>行前待確認 &amp; 準備清單</h3>
-              <p class="muted">勾選進度會自動儲存於此瀏覽器</p>
-            </div>
-            <span id="todo-progress-badge" class="badge badge-indigo">0 / 0</span>
+      <section class="card">
+        <div class="card-header-row">
+          <div>
+            <h3>行前待確認 &amp; 準備清單</h3>
+            <p class="muted">勾選進度會自動儲存於此瀏覽器</p>
           </div>
-
-          <div class="todo-filters">
-            <button type="button" class="chip is-active" data-todo-filter="all">全部</button>
-            <button type="button" class="chip" data-todo-filter="pending">待處理</button>
-            <button type="button" class="chip" data-todo-filter="done">已完成</button>
-          </div>
-
-          <form id="todo-add-form" class="inline-form">
-            <input type="text" id="todo-new-input" placeholder="新增全家待辦事項（例如：領取日幣現金、買 eSIM…）" required />
-            <button type="submit" class="btn-primary btn-sm">新增</button>
-          </form>
-
-          <ul id="todo-list" class="todo-list"></ul>
-        </section>
-
-        <!-- 右：匯率換算 + 已訂費用總覽 + 現地記帳 -->
-        <div class="planner-right-col">
-          <section class="card">
-            <div class="card-header-row">
-              <div>
-                <h3>即時日圓 ↔ 台幣換算（4 人分攤）</h3>
-                <p class="muted">可自訂匯率，快速估算總額與每人平均花費</p>
-              </div>
-              <label class="rate-input-wrap">
-                <span>1 JPY ≈</span>
-                <input type="number" id="fx-rate" step="0.001" min="0.1" max="0.5" value="0.215" />
-                <span>TWD</span>
-              </label>
-            </div>
-
-            <div class="converter-box">
-              <div class="conv-field">
-                <label for="conv-jpy">日圓（¥ JPY）</label>
-                <input type="number" id="conv-jpy" value="10000" min="0" step="100" />
-              </div>
-              <div class="conv-arrow" aria-hidden="true">⇄</div>
-              <div class="conv-field">
-                <label for="conv-twd">台幣（NT$ TWD）</label>
-                <input type="number" id="conv-twd" value="2150" min="0" step="10" />
-              </div>
-            </div>
-            <div id="conv-per-person" class="conv-per-person"></div>
-          </section>
-
-          <section class="card">
-            <div class="card-header-row">
-              <div>
-                <h3>已預訂費用總覽</h3>
-                <p class="muted">依文件內已確認機票、住宿、租車與參考過路費彙整</p>
-              </div>
-            </div>
-            <div id="booked-costs-table" class="costs-table"></div>
-            <div id="booked-costs-summary" class="costs-summary"></div>
-          </section>
-
-          <section class="card">
-            <div class="card-header-row">
-              <div>
-                <h3>現場記帳隨手記（餐飲・門票・停車・伴手禮）</h3>
-                <p class="muted">旅途中可隨時記錄，自動加總</p>
-              </div>
-            </div>
-
-            <form id="expense-add-form" class="expense-form">
-              <input type="text" id="exp-title" placeholder="項目名稱（如：骨付鳥晚餐）" required />
-              <input type="number" id="exp-amount" placeholder="日圓金額 ¥" min="1" required />
-              <select id="exp-day">
-                <option value="Day 1">Day 1</option>
-                <option value="Day 2">Day 2</option>
-                <option value="Day 3">Day 3</option>
-                <option value="Day 4">Day 4</option>
-                <option value="Day 5">Day 5</option>
-                <option value="Day 6">Day 6</option>
-                <option value="Day 7">Day 7</option>
-                <option value="Day 8">Day 8</option>
-              </select>
-              <button type="submit" class="btn-primary btn-sm">記一筆</button>
-            </form>
-
-            <ul id="expense-list" class="expense-list"></ul>
-            <div id="expense-total" class="expense-total"></div>
-          </section>
+          <span id="todo-progress-badge" class="badge badge-indigo">0 / 0</span>
         </div>
-      </div>
+
+        <div class="todo-filters">
+          <button type="button" class="chip is-active" data-todo-filter="all">全部</button>
+          <button type="button" class="chip" data-todo-filter="pending">待處理</button>
+          <button type="button" class="chip" data-todo-filter="done">已完成</button>
+        </div>
+
+        <form id="todo-add-form" class="inline-form">
+          <input type="text" id="todo-new-input" placeholder="新增全家待辦事項（例如：領取日幣現金、買 eSIM…）" required />
+          <button type="submit" class="btn-primary btn-sm">新增</button>
+        </form>
+
+        <ul id="todo-list" class="todo-list"></ul>
+      </section>
     </section>
   </main>
 
