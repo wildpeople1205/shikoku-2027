@@ -2403,3 +2403,39 @@ html.font-large {
   border-color: rgba(75, 110, 82, 0.3);
   color: var(--sage);
 }
+
+/* 防止手機版輸入框與卡片超出螢幕寬度 */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+input, select, textarea {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.card-header-row {
+  flex-wrap: wrap;
+}
+
+.rate-input-wrap {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 720px) {
+  .expense-form-v2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .expense-form-v2 input,
+  .expense-form-v2 select {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .expense-form-v2 select#exp-day {
+    grid-column: 1 / -1;
+  }
+}
