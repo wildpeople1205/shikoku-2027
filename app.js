@@ -133,15 +133,20 @@
       if (raw) {
         const parsed = JSON.parse(raw);
         const eventsByDay = parsed.eventsByDay || defaults.eventsByDay;
-        // 補齊預設行程的景點短介紹與餐廳三選一選項
+        // 補齊預設行程的景點短介紹與餐廳三選一選項，並清除任何異常 null 選項
         DATA.days.forEach((d) => {
           if (Array.isArray(eventsByDay[d.day])) {
             const baseMap = Object.fromEntries(d.events.map((e) => [e.id, e]));
             eventsByDay[d.day].forEach((ev) => {
               const base = baseMap[ev.id];
+              if (Array.isArray(ev.options)) {
+                ev.options = ev.options.filter(Boolean);
+              }
               if (base) {
                 if (!ev.intro && base.intro) ev.intro = base.intro;
-                if (!ev.options && base.options) ev.options = structuredClone(base.options);
+                if ((!ev.options || !ev.options.length) && base.options) {
+                  ev.options = structuredClone(base.options);
+                }
               }
             });
           }
@@ -245,7 +250,18 @@
           if (remote.dayNotes) state.dayNotes = remote.dayNotes;
           if (remote.selectedMeals) state.selectedMeals = remote.selectedMeals;
           if (remote.checkedMustBuy) state.checkedMustBuy = remote.checkedMustBuy;
-          if (remote.eventsByDay) state.eventsByDay = remote.eventsByDay;
+          if (remote.eventsByDay) {
+            Object.values(remote.eventsByDay).forEach((list) => {
+              if (Array.isArray(list)) {
+                list.forEach((ev) => {
+                  if (ev && Array.isArray(ev.options)) {
+                    ev.options = ev.options.filter(Boolean);
+                  }
+                });
+              }
+            });
+            state.eventsByDay = remote.eventsByDay;
+          }
           if (Array.isArray(remote.tickets)) state.tickets = remote.tickets;
           if (Array.isArray(remote.todos)) state.todos = remote.todos;
           if (Array.isArray(remote.expenses)) state.expenses = remote.expenses;
@@ -938,6 +954,7 @@
                                         </div>
                                         <div class="meal-options-grid">
                                           ${ev.options
+                                            .filter(Boolean)
                                             .map((opt) => {
                                               const isPicked = picked === opt.name;
                                               return `
