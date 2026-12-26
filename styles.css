@@ -2316,3 +2316,72 @@ html.font-large {
     text-align: left;
   }
 }
+
+.badge-pastel-gold { background: #F4E6BA; }
+
+/* 獨立記帳 & 匯率分頁 */
+.budget-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.expense-form-v2 {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr auto auto auto;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.expense-form-v2 input,
+.expense-form-v2 select {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-size: 0.9rem;
+  background: var(--bg);
+}
+
+.expense-total-banner {
+  background: var(--indigo-soft);
+  color: var(--indigo);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.booked-details {
+  padding: 16px 20px;
+}
+
+.booked-summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  color: var(--indigo);
+}
+
+.booked-summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .expense-form-v2 {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .expense-form-v2 input:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .expense-form-v2 button {
+    grid-column: 1 / -1;
+  }
+}
