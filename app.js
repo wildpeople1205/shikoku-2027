@@ -1724,7 +1724,53 @@
     });
   }
 
+  function initPinLock() {
+    const PIN_CODE = "7567";
+    const PIN_KEY = "shikoku_2027_unlocked";
+    const overlay = document.getElementById("pin-lock-overlay");
+    if (!overlay) return;
+
+    try {
+      if (localStorage.getItem(PIN_KEY) === "1") {
+        overlay.classList.add("is-hidden");
+        return;
+      }
+    } catch (_) {}
+
+    const form = document.getElementById("pin-lock-form");
+    const input = document.getElementById("pin-input");
+    const errEl = document.getElementById("pin-error");
+
+    function tryUnlock() {
+      if (input.value.trim() === PIN_CODE) {
+        try {
+          localStorage.setItem(PIN_KEY, "1");
+        } catch (_) {}
+        overlay.classList.add("is-hidden");
+        errEl.textContent = "";
+      } else {
+        errEl.textContent = "密碼不正確，請再試一次";
+        input.value = "";
+        input.focus();
+      }
+    }
+
+    input.addEventListener("input", () => {
+      if (input.value.length === 4) {
+        tryUnlock();
+      } else {
+        errEl.textContent = "";
+      }
+    });
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      tryUnlock();
+    });
+  }
+
   function bootstrap() {
+    initPinLock();
     const tripDay = getCurrentTripDay();
     if (tripDay) {
       activeDay = tripDay;
