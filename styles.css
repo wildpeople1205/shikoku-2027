@@ -2439,3 +2439,31 @@ input, select, textarea {
     grid-column: 1 / -1;
   }
 }
+
+/* 修正所有 Grid 子項目在手機窄螢幕的橫向撐開問題 */
+.day-layout > *,
+.hero-grid > *,
+.map-layout > *,
+.planner-grid > *,
+.timeline-item > * {
+  min-width: 0;
+}
+
+.timeline-item {
+  grid-template-columns: 24px minmax(0, 1fr);
+}
+
+.day-switcher-wrap {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.meal-options-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 720px) {
+  .meal-options-grid {
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  }
+}
