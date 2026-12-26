@@ -182,11 +182,93 @@
   let activeMustBuyType = "all";
   let mustBuyQuery = "";
 
+  let firebaseDocRef = null;
+  let isApplyingRemote = false;
+
+  function setSyncPill(isOnline, text) {
+    const el = document.getElementById("sync-status-pill");
+    if (!el) return;
+    el.classList.toggle("is-online", isOnline);
+    el.textContent = text;
+  }
+
   function saveState() {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     } catch (_) {
       // ignore storage errors
+    }
+    if (firebaseDocRef && !isApplyingRemote) {
+      firebaseDocRef
+        .set(
+          {
+            doneEvents: state.doneEvents || {},
+            dayNotes: state.dayNotes || {},
+            selectedMeals: state.selectedMeals || {},
+            checkedMustBuy: state.checkedMustBuy || {},
+            eventsByDay: state.eventsByDay || {},
+            tickets: state.tickets || [],
+            todos: state.todos || [],
+            expenses: state.expenses || [],
+            updatedAt: Date.now()
+          },
+          { merge: true }
+        )
+        .catch(() => {});
+    }
+  }
+
+  function initFirebaseSync() {
+    const cfg = DATA.firebaseConfig;
+    if (!cfg || !cfg.projectId || typeof window.firebase === "undefined") {
+      setSyncPill(false, "⚪ 本機模式（尚未填入 Firebase 設定）");
+      return;
+    }
+    try {
+      if (!window.firebase.apps.length) {
+        window.firebase.initializeApp(cfg);
+      }
+      firebaseDocRef = window.firebase.firestore().doc("trips/shikoku_2027_7567");
+      setSyncPill(true, "🟢 雲端連線中…");
+
+      firebaseDocRef.onSnapshot(
+        (docSnap) => {
+          if (!docSnap.exists) {
+            saveState();
+            setSyncPill(true, "🟢 全家即時同步中");
+            return;
+          }
+          const remote = docSnap.data();
+          if (!remote) return;
+          isApplyingRemote = true;
+          if (remote.doneEvents) state.doneEvents = remote.doneEvents;
+          if (remote.dayNotes) state.dayNotes = remote.dayNotes;
+          if (remote.selectedMeals) state.selectedMeals = remote.selectedMeals;
+          if (remote.checkedMustBuy) state.checkedMustBuy = remote.checkedMustBuy;
+          if (remote.eventsByDay) state.eventsByDay = remote.eventsByDay;
+          if (Array.isArray(remote.tickets)) state.tickets = remote.tickets;
+          if (Array.isArray(remote.todos)) state.todos = remote.todos;
+          if (Array.isArray(remote.expenses)) state.expenses = remote.expenses;
+
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+          } catch (_) {}
+
+          renderOverviewDays();
+          renderDailyTab();
+          renderMustBuyTab();
+          renderTickets();
+          renderTodos();
+          renderExpenses();
+          isApplyingRemote = false;
+          setSyncPill(true, "🟢 全家即時同步中");
+        },
+        () => {
+          setSyncPill(false, "⚪ 本機模式（雲端權限或網路異常）");
+        }
+      );
+    } catch (_) {
+      setSyncPill(false, "⚪ 本機模式（雲端連線失敗）");
     }
   }
 
@@ -1744,6 +1826,7 @@
     renderCostsSummary();
     renderExpenses();
     initEvents();
+    initFirebaseSync();
     if (tripDay) {
       switchTab("daily");
     }
