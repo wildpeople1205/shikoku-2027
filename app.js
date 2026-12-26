@@ -278,6 +278,8 @@
         updateConverterFromJpy();
         renderCostsSummary();
         renderExpenses();
+        const fxSource = document.getElementById("fx-rate-source");
+        if (fxSource) fxSource.textContent = `匯率已於 ${today} 自動更新`;
       }
     } catch (_) {
       // 離線或 API 暫時無法連線時沿用快取或預設值
@@ -1485,9 +1487,10 @@
         .map(
           (ex) => `
           <li class="expense-item">
-            <div>
+            <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
               <span class="badge badge-indigo">${escapeHtml(ex.day)}</span>
-              <strong style="margin-left:6px;">${escapeHtml(ex.title)}</strong>
+              ${ex.category ? `<span class="badge badge-amber">${escapeHtml(ex.category)}</span>` : ""}
+              <strong>${escapeHtml(ex.title)}</strong>
             </div>
             <div style="display:flex; align-items:center; gap:8px;">
               <span>¥${formatNumber(ex.amount)} <span class="muted">(NT$${formatNumber(ex.amount * state.fxRate)})</span></span>
@@ -1586,6 +1589,7 @@
       e.preventDefault();
       const titleEl = document.getElementById("exp-title");
       const amtEl = document.getElementById("exp-amount");
+      const catEl = document.getElementById("exp-cat");
       const dayEl = document.getElementById("exp-day");
       const title = titleEl.value.trim();
       const amount = Number(amtEl.value);
@@ -1594,6 +1598,7 @@
         id: "exp-" + Date.now(),
         title,
         amount,
+        category: catEl ? catEl.value : "其他",
         day: dayEl.value
       });
       titleEl.value = "";
@@ -1602,6 +1607,28 @@
       renderExpenses();
       showToast("已新增現場花費紀錄");
     });
+
+    const copyExpBtn = document.getElementById("btn-copy-expenses");
+    if (copyExpBtn) {
+      copyExpBtn.addEventListener("click", () => {
+        if (!state.expenses.length) {
+          showToast("目前還沒有記帳紀錄可複製");
+          return;
+        }
+        const totalJpy = state.expenses.reduce((s, x) => s + Number(x.amount || 0), 0);
+        const totalTwd = Math.round(totalJpy * state.fxRate);
+        const lines = [
+          "【2027 四國家族旅・現場記帳明細】",
+          ...state.expenses.map(
+            (ex) => `• ${ex.day}${ex.category ? " [" + ex.category + "]" : ""} ${ex.title}：¥${formatNumber(ex.amount)}`
+          ),
+          "---",
+          `總計：¥${formatNumber(totalJpy)}（約 NT$${formatNumber(totalTwd)}）`,
+          `4 人均分：每人約 NT$${formatNumber(totalTwd / 4)}`
+        ];
+        copyText(lines.join("\n"), "記帳明細");
+      });
+    }
 
     document.getElementById("btn-print").addEventListener("click", () => window.print());
 
@@ -1694,6 +1721,12 @@
       activeDay = tripDay;
       activeStoryRegion = ILLUS ? ILLUS.dayToRegion(tripDay) : "takamatsu";
       activeMustBuyRegion = "today";
+      const expDayEl = document.getElementById("exp-day");
+      if (expDayEl) expDayEl.value = `Day ${tripDay}`;
+    }
+    const fxSource = document.getElementById("fx-rate-source");
+    if (fxSource && state.fxUpdatedDate) {
+      fxSource.textContent = `匯率已於 ${state.fxUpdatedDate} 自動更新`;
     }
     renderCountdown();
     renderStorybookHero();
