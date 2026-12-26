@@ -51,17 +51,11 @@
       <div class="topbar-meta">
         <div id="countdown-pill" class="countdown-pill">計算倒數中…</div>
         <div class="topbar-actions">
-          <button type="button" class="btn-ghost" id="btn-today-mode" title="跳轉到今日行程">
-            今日行程
+          <button type="button" class="btn-ghost btn-compact" id="btn-today-mode" title="跳轉到今日行程">
+            今日
           </button>
-          <button type="button" class="btn-ghost" id="btn-font-toggle" title="切換長輩閱讀大字體">
-            字級：標準
-          </button>
-          <button type="button" class="btn-ghost" id="btn-export-json" title="匯出個人化勾選與筆記紀錄">
-            匯出紀錄
-          </button>
-          <button type="button" class="btn-ghost" id="btn-print" title="列印或另存 PDF">
-            列印 / PDF
+          <button type="button" class="btn-ghost btn-compact" id="btn-font-toggle" title="切換長輩閱讀大字體">
+            大字
           </button>
         </div>
       </div>
@@ -106,43 +100,12 @@
   <main class="container">
     <!-- TAB 1: 總覽與互動路線圖 -->
     <section id="tab-overview" class="tab-panel is-active">
-      <!-- 日系繪本風主視覺（4 區域地標切換 + 動態天氣圖層） -->
-      <article class="card storybook-hero-card">
-        <div class="storybook-top-bar">
-          <div>
-            <span class="eyebrow">PICTURE BOOK SCENE・每日天氣與匯率自動更新</span>
-            <h3 id="storybook-region-title" class="storybook-title">高松・瀨戶內跳島</h3>
-            <p id="storybook-region-sub" class="muted">渡輪・黃南瓜・琴電復古電車</p>
-          </div>
-          <div class="storybook-controls">
-            <div class="filter-group" id="storybook-region-tabs">
-              <button type="button" class="chip is-active" data-region="takamatsu">高松・跳島</button>
-              <button type="button" class="chip" data-region="kotohira">琴平</button>
-              <button type="button" class="chip" data-region="kochi">高知</button>
-              <button type="button" class="chip" data-region="matsuyama">松山・道後</button>
-            </div>
-            <div class="filter-group" id="storybook-weather-tabs" title="切換天氣動畫圖層預覽">
-              <button type="button" class="chip is-active" data-wmode="auto">當日天氣</button>
-              <button type="button" class="chip" data-wmode="sunny">晴</button>
-              <button type="button" class="chip" data-wmode="cloudy">陰</button>
-              <button type="button" class="chip" data-wmode="rainy">雨</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="storybook-stage-grid">
-          <div id="storybook-svg-wrap" class="storybook-svg-wrap"></div>
-          <div id="storybook-live-info" class="storybook-live-info"></div>
-        </div>
-      </article>
-
       <!-- 核心行程卡 + 重要提醒 -->
       <div class="hero-grid">
         <article class="card hero-card">
-          <div class="eyebrow">TRIP OVERVIEW・2026-12-23 整理版</div>
+          <div class="eyebrow">TRIP OVERVIEW・2026-12-26 更新</div>
           <h2>台中 ↔ 高松 8 天 7 夜四國環線</h2>
           <p class="hero-route-bar">高松 3 晚 → 高知 2 晚 → 道後溫泉 1 晚 → 琴平 1 晚</p>
-          <p class="hero-principles" id="trip-principles"></p>
 
           <div class="kpi-row">
             <div class="kpi-box">
@@ -500,6 +463,11 @@
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <button type="button" class="btn-ghost" id="btn-export-json">匯出個人紀錄（JSON）</button>
+    <button type="button" class="btn-ghost" id="btn-print">列印 / 另存 PDF</button>
+  </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
