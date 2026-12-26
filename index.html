@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=20261226fb2" />
+  <link rel="stylesheet" href="styles.css?v=20261226fb3" />
 </head>
 <body>
   <!-- 家族密碼鎖定畫面 -->
@@ -75,6 +75,12 @@
           </span>
           <span>每日行程</span>
         </button>
+        <button type="button" class="nav-tab" data-tab="budget">
+          <span class="nav-badge badge-pastel-gold" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="hand-icon"><circle cx="12" cy="12" r="8.5"/><path d="M9 8.5l3 3.5 3-3.5M12 12v5M9.5 14h5"/></svg>
+          </span>
+          <span>記帳 &amp; 匯率</span>
+        </button>
         <button type="button" class="nav-tab" data-tab="mustbuy">
           <span class="nav-badge badge-pastel-peach" aria-hidden="true">
             <svg viewBox="0 0 24 24" class="hand-icon"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
@@ -86,12 +92,6 @@
             <svg viewBox="0 0 24 24" class="hand-icon"><path d="M4 11.5L12 4.5l8 7"/><path d="M6.5 9.5V19.5h11V9.5"/><path d="M10 19.5v-5h4v5"/></svg>
           </span>
           <span>住宿 &amp; 租車憑證</span>
-        </button>
-        <button type="button" class="nav-tab" data-tab="budget">
-          <span class="nav-badge badge-pastel-gold" aria-hidden="true">
-            <svg viewBox="0 0 24 24" class="hand-icon"><circle cx="12" cy="12" r="8.5"/><path d="M9 8.5l3 3.5 3-3.5M12 12v5M9.5 14h5"/></svg>
-          </span>
-          <span>記帳 &amp; 匯率</span>
         </button>
         <button type="button" class="nav-tab" data-tab="planner">
           <span class="nav-badge badge-pastel-lav" aria-hidden="true">
@@ -492,8 +492,8 @@
 
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
-  <script src="data.js?v=20261226fb2"></script>
-  <script src="illustrations.js?v=20261226fb2"></script>
-  <script src="app.js?v=20261226fb2"></script>
+  <script src="data.js?v=20261226fb3"></script>
+  <script src="illustrations.js?v=20261226fb3"></script>
+  <script src="app.js?v=20261226fb3"></script>
 </body>
 </html>
