@@ -2168,3 +2168,63 @@ html.font-large {
   background: var(--amber);
   color: #FFF;
 }
+
+/* 家族密碼鎖定畫面 */
+.pin-lock-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 999;
+  background: rgba(250, 247, 242, 0.98);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.pin-lock-overlay.is-hidden {
+  display: none;
+}
+
+.pin-lock-card {
+  width: 100%;
+  max-width: 360px;
+  background: #FFFDF7;
+  border: 2.5px solid #3A3835;
+  border-radius: 24px;
+  padding: 28px 24px;
+  text-align: center;
+  box-shadow: 0 8px 0 rgba(58, 56, 53, 0.12);
+}
+
+.pin-lock-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  color: var(--indigo);
+  margin-bottom: 6px;
+}
+
+.pin-lock-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pin-lock-form input {
+  text-align: center;
+  font-size: 1.6rem;
+  letter-spacing: 0.5em;
+  font-weight: 700;
+  padding: 10px 14px;
+  border: 2px solid #3A3835;
+  border-radius: 14px;
+  background: #FAF6EE;
+  color: #3A3835;
+}
+
+.pin-error {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--vermilion);
+  min-height: 1.2em;
+}
