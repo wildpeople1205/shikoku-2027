@@ -1,5 +1,15 @@
 // 2027-01-06–01-13 台中–高松家庭旅遊行程結構化資料（依 2026-12-26 雲端最新版更新）
 window.TRIP_DATA = {
+  // 填入 Firebase 設定後即自動啟用全家即時同步（留空則使用本機儲存）
+  firebaseConfig: {
+    projectId: "shikoku-2027-wild",
+    appId: "1:716208558777:web:0606fceba5204af6b7c168",
+    storageBucket: "shikoku-2027-wild.firebasestorage.app",
+    apiKey: "AIzaSyAUINoGLN9YxKBJRGq8tLGwmDfOddIpOLg",
+    authDomain: "shikoku-2027-wild.firebaseapp.com",
+    messagingSenderId: "716208558777"
+  },
+
   meta: {
     title: "2027 瀨戶內・四國冬日家族旅",
     subtitle: "台中 ↔ 高松｜4 人・8 天 7 夜",
