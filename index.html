@@ -13,6 +13,30 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- 家族密碼鎖定畫面 -->
+  <div id="pin-lock-overlay" class="pin-lock-overlay" role="dialog" aria-modal="true" aria-labelledby="pin-lock-title">
+    <div class="pin-lock-card">
+      <div class="brand-seal" style="margin: 0 auto 12px;" aria-hidden="true">四國</div>
+      <h2 id="pin-lock-title" class="pin-lock-title">2027 瀨戶內・四國冬日家族旅</h2>
+      <p class="muted" style="margin-bottom: 16px;">為保護訂房與租車資料，請輸入 4 位數家族密碼</p>
+      <form id="pin-lock-form" class="pin-lock-form">
+        <input
+          type="password"
+          id="pin-input"
+          inputmode="numeric"
+          pattern="[0-9]*"
+          maxlength="4"
+          autocomplete="off"
+          placeholder="••••"
+          aria-label="輸入 4 位數家族密碼"
+          required
+        />
+        <button type="submit" class="btn-primary">解鎖進入行程</button>
+      </form>
+      <p id="pin-error" class="pin-error" aria-live="polite"></p>
+    </div>
+  </div>
+
   <!-- 頂部旅途導覽列 -->
   <header class="topbar">
     <div class="topbar-inner">
