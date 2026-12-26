@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 瀨戶內・四國冬日家族旅｜專屬互動行程</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 頂部旅途導覽列 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-seal" aria-hidden="true">四國</span>
+        <div>
+          <h1 class="brand-title">2027 瀨戶內・四國冬日家族旅</h1>
+          <p class="brand-sub">2027/01/06（三）– 01/13（三）｜4 人・8 天 7 夜</p>
+        </div>
+      </div>
+
+      <div class="topbar-meta">
+        <div id="countdown-pill" class="countdown-pill">計算倒數中…</div>
+        <div class="topbar-actions">
+          <button type="button" class="btn-ghost" id="btn-today-mode" title="跳轉到今日行程">
+            今日行程
+          </button>
+          <button type="button" class="btn-ghost" id="btn-font-toggle" title="切換長輩閱讀大字體">
+            字級：標準
+          </button>
+          <button type="button" class="btn-ghost" id="btn-export-json" title="匯出個人化勾選與筆記紀錄">
+            匯出紀錄
+          </button>
+          <button type="button" class="btn-ghost" id="btn-print" title="列印或另存 PDF">
+            列印 / PDF
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="nav-pill-wrap">
+      <nav class="main-nav" aria-label="主要功能分頁">
+        <button type="button" class="nav-tab is-active" data-tab="overview">
+          <span class="nav-badge badge-pastel-blue" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="hand-icon"><path d="M3 6.5L9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20V6.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>
+          </span>
+          <span>總覽 &amp; 路線圖</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="daily">
+          <span class="nav-badge badge-pastel-mint" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="hand-icon"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 9.5h17M8 3.5v3M16 3.5v3M8 14h4M8 17h7"/></svg>
+          </span>
+          <span>每日行程</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="mustbuy">
+          <span class="nav-badge badge-pastel-peach" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="hand-icon"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          </span>
+          <span>必吃 &amp; 必買</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="bookings">
+          <span class="nav-badge badge-pastel-butter" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="hand-icon"><path d="M4 11.5L12 4.5l8 7"/><path d="M6.5 9.5V19.5h11V9.5"/><path d="M10 19.5v-5h4v5"/></svg>
+          </span>
+          <span>住宿 &amp; 租車憑證</span>
+        </button>
+        <button type="button" class="nav-tab" data-tab="planner">
+          <span class="nav-badge badge-pastel-lav" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="hand-icon"><path d="M4 7.5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4v-2z"/><path d="M10 5.5v13M14 10.5l1.5 1.5 3-3"/></svg>
+          </span>
+          <span>票券・待辦 &amp; 費用</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: 總覽與互動路線圖 -->
+    <section id="tab-overview" class="tab-panel is-active">
+      <!-- 日系繪本風主視覺（4 區域地標切換 + 動態天氣圖層） -->
+      <article class="card storybook-hero-card">
+        <div class="storybook-top-bar">
+          <div>
+            <span class="eyebrow">PICTURE BOOK SCENE・每日天氣與匯率自動更新</span>
+            <h3 id="storybook-region-title" class="storybook-title">高松・瀨戶內跳島</h3>
+            <p id="storybook-region-sub" class="muted">渡輪・黃南瓜・琴電復古電車</p>
+          </div>
+          <div class="storybook-controls">
+            <div class="filter-group" id="storybook-region-tabs">
+              <button type="button" class="chip is-active" data-region="takamatsu">高松・跳島</button>
+              <button type="button" class="chip" data-region="kotohira">琴平</button>
+              <button type="button" class="chip" data-region="kochi">高知</button>
+              <button type="button" class="chip" data-region="matsuyama">松山・道後</button>
+            </div>
+            <div class="filter-group" id="storybook-weather-tabs" title="切換天氣動畫圖層預覽">
+              <button type="button" class="chip is-active" data-wmode="auto">當日天氣</button>
+              <button type="button" class="chip" data-wmode="sunny">晴</button>
+              <button type="button" class="chip" data-wmode="cloudy">陰</button>
+              <button type="button" class="chip" data-wmode="rainy">雨</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="storybook-stage-grid">
+          <div id="storybook-svg-wrap" class="storybook-svg-wrap"></div>
+          <div id="storybook-live-info" class="storybook-live-info"></div>
+        </div>
+      </article>
+
+      <!-- 核心行程卡 + 重要提醒 -->
+      <div class="hero-grid">
+        <article class="card hero-card">
+          <div class="eyebrow">TRIP OVERVIEW・2026-12-23 整理版</div>
+          <h2>台中 ↔ 高松 8 天 7 夜四國環線</h2>
+          <p class="hero-route-bar">高松 3 晚 → 高知 2 晚 → 道後溫泉 1 晚 → 琴平 1 晚</p>
+          <p class="hero-principles" id="trip-principles"></p>
+
+          <div class="kpi-row">
+            <div class="kpi-box">
+              <span class="kpi-label">去程 JX300</span>
+              <strong class="kpi-val">1/6 08:50 → 12:20</strong>
+              <span class="kpi-sub">台中 RMQ → 高松 TAK</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">回程 JX301</span>
+              <strong class="kpi-val">1/13 13:20 → 15:40</strong>
+              <span class="kpi-sub">高松 TAK → 台中 RMQ</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">住宿進度</span>
+              <strong class="kpi-val">7 晚全數訂齊</strong>
+              <span class="kpi-sub">全程僅換 3 次住宿</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-label">主線自駕</span>
+              <strong class="kpi-val">約 485 km</strong>
+              <span class="kpi-sub">1/9 取車 → 1/13 還車</span>
+            </div>
+          </div>
+        </article>
+
+        <aside class="card alerts-card">
+          <div class="card-header-row">
+            <h3>關鍵提醒 &amp; 注意事項</h3>
+            <span class="badge badge-warm">出發前必看</span>
+          </div>
+          <div id="alerts-list" class="alerts-list"></div>
+        </aside>
+      </div>
+
+      <!-- 互動路線地圖區 -->
+      <section class="card map-section">
+        <div class="section-head">
+          <div>
+            <h3>四國・瀨戶內互動路線圖</h3>
+            <p class="muted">點擊地圖上的據點或右側天數，查看交通距離、天數與 Google Maps 導航。</p>
+          </div>
+          <div class="map-links-group">
+            <a id="link-main-drive" class="btn-primary btn-sm" target="_blank" rel="noopener noreferrer">
+              📍 開啟自駕全線 Google Maps
+            </a>
+            <a id="link-shodoshima-drive" class="btn-outline btn-sm" target="_blank" rel="noopener noreferrer">
+              🫒 開啟小豆島路線
+            </a>
+          </div>
+        </div>
+
+        <div class="map-layout">
+          <div class="map-canvas-wrap">
+            <!-- 自製四國地理風格 SVG 地圖 -->
+            <svg id="shikoku-svg" viewBox="0 0 820 460" role="img" aria-label="四國旅遊互動地圖">
+              <defs>
+                <linearGradient id="seaGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#E7F0F6" />
+                  <stop offset="100%" stop-color="#D7E6F0" />
+                </linearGradient>
+                <filter id="softShadow" x="-10%" y="-10%" width="120%" height="120%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#1E3A5F" flood-opacity="0.12" />
+                </filter>
+              </defs>
+
+              <!-- 海洋底色 -->
+              <rect x="0" y="0" width="820" height="460" rx="16" fill="url(#seaGrad)" />
+
+              <!-- 經緯網格裝飾 -->
+              <g stroke="#C6D9E6" stroke-width="1" stroke-dasharray="4 6" opacity="0.7">
+                <line x1="0" y1="115" x2="820" y2="115" />
+                <line x1="0" y1="230" x2="820" y2="230" />
+                <line x1="0" y1="345" x2="820" y2="345" />
+                <line x1="205" y1="0" x2="205" y2="460" />
+                <line x1="410" y1="0" x2="410" y2="460" />
+                <line x1="615" y1="0" x2="615" y2="460" />
+              </g>
+
+              <!-- 本州中國地方輪廓（上方示意） -->
+              <path
+                d="M 40 0 L 780 0 L 780 42 Q 700 58 615 48 Q 540 36 475 52 Q 400 62 325 48 Q 220 35 120 55 L 40 52 Z"
+                fill="#EDE8DC"
+                stroke="#D4CCB9"
+                stroke-width="1.5"
+              />
+              <text x="415" y="28" text-anchor="middle" class="map-region-label">本州（岡山・廣島方向｜本次不去岡山）</text>
+
+              <!-- 瀨戶內海文字 -->
+              <text x="395" y="102" text-anchor="middle" class="map-sea-label">瀬 戸 内 海</text>
+
+              <!-- 直島輪廓 -->
+              <path
+                d="M 507 70 Q 525 62 541 71 Q 543 85 526 90 Q 508 86 507 70 Z"
+                fill="#F7F3EA"
+                stroke="#C9BEA8"
+                stroke-width="1.5"
+              />
+              <!-- 小豆島輪廓 -->
+              <path
+                d="M 637 80 Q 661 62 691 71 Q 705 86 689 101 Q 663 106 639 95 Z"
+                fill="#F7F3EA"
+                stroke="#C9BEA8"
+                stroke-width="1.5"
+              />
+
+              <!-- 四國本島輪廓 -->
+              <path
+                d="M 135 238
+                   Q 155 190 212 178
+                   Q 262 142 316 148
+                   Q 362 172 415 170
+                   Q 472 150 532 128
+                   Q 590 112 632 124
+                   Q 688 134 718 168
+                   Q 728 212 678 242
+                   Q 625 268 595 316
+                   Q 572 355 552 342
+                   Q 518 308 452 322
+                   Q 412 342 365 362
+                   Q 318 395 288 424
+                   Q 255 412 225 368
+                   Q 188 326 142 292
+                   Q 120 268 135 238 Z"
+                fill="#FBF8F1"
+                stroke="#C9BEA8"
+                stroke-width="2"
+                filter="url(#softShadow)"
+              />
+
+              <!-- 四縣分隔線（示意） -->
+              <g stroke="#E3DCCB" stroke-width="1.3" stroke-dasharray="5 5" fill="none">
+                <path d="M 316 148 Q 340 220 322 285" />
+                <path d="M 468 158 Q 485 215 545 228" />
+                <path d="M 322 285 Q 420 250 545 228" />
+              </g>
+
+              <!-- 縣名水印 -->
+              <text x="555" y="220" class="map-pref-label">香川・讚岐</text>
+              <text x="648" y="212" class="map-pref-label">德島</text>
+              <text x="415" y="290" class="map-pref-label">高知・土佐</text>
+              <text x="225" y="252" class="map-pref-label">愛媛・伊予</text>
+
+              <!-- 太平洋標籤 -->
+              <text x="605" y="405" text-anchor="middle" class="map-sea-label">太 平 洋</text>
+
+              <!-- 動態路線與節點圖層（由 JS 繪製） -->
+              <g id="map-routes-layer"></g>
+              <g id="map-nodes-layer"></g>
+            </svg>
+
+            <div class="map-legend">
+              <span><i class="dot dot-stay"></i> 住宿基地</span>
+              <span><i class="dot dot-island"></i> 跳島景點</span>
+              <span><i class="dot dot-spot"></i> 沿途景點 / 機場</span>
+              <span><i class="line-sample line-car"></i> 自駕 / 巴士</span>
+              <span><i class="line-sample line-ferry"></i> 渡輪航線</span>
+            </div>
+          </div>
+
+          <aside class="map-inspector">
+            <div class="map-day-filter" id="map-day-filter">
+              <button type="button" class="chip is-active" data-day="all">全程 8 天</button>
+            </div>
+            <div id="map-detail-card" class="map-detail-card">
+              <!-- JS 填入目前選中的據點或路線 -->
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 8 天快速總覽卡片 -->
+      <section class="overview-days">
+        <div class="section-head">
+          <div>
+            <h3>8 天行程一覽（點擊進入當天詳細時間軸）</h3>
+            <p class="muted">每張卡片顯示當天移動路線、過夜住宿與進度完成度。</p>
+          </div>
+        </div>
+        <div id="overview-days-grid" class="days-grid"></div>
+      </section>
+    </section>
+
+    <!-- TAB 2: 每日詳細行程 -->
+    <section id="tab-daily" class="tab-panel">
+      <div class="day-switcher-wrap">
+        <div id="day-pills" class="day-pills" role="tablist" aria-label="選擇天數"></div>
+      </div>
+
+      <div id="day-detail-container" class="day-detail-container">
+        <!-- JS 渲染當日詳細內容 -->
+      </div>
+    </section>
+
+    <!-- TAB 3: 四國必吃必買清單 -->
+    <section id="tab-mustbuy" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h3>四國必吃・必買攻略清單</h3>
+          <p class="muted">2026-12-26 查核參考價（出發前以現場為準），可直接勾選已吃／已買項目。</p>
+        </div>
+        <span id="mustbuy-progress-badge" class="badge badge-warm">0 / 0</span>
+      </div>
+
+      <div class="card" style="margin-bottom: 18px;">
+        <div class="mustbuy-controls">
+          <div class="filter-group" id="mustbuy-region-filters">
+            <button type="button" class="chip" data-mb-region="today">只看今天所在縣</button>
+            <button type="button" class="chip is-active" data-mb-region="all">全部四縣</button>
+            <button type="button" class="chip" data-mb-region="kagawa">香川</button>
+            <button type="button" class="chip" data-mb-region="kochi">高知</button>
+            <button type="button" class="chip" data-mb-region="ehime">愛媛</button>
+            <button type="button" class="chip" data-mb-region="tokushima">德島（補貨）</button>
+          </div>
+          <div class="filter-group" id="mustbuy-type-filters">
+            <button type="button" class="chip is-active" data-mb-type="all">全部</button>
+            <button type="button" class="chip" data-mb-type="eat">必吃美食</button>
+            <button type="button" class="chip" data-mb-type="buy">必買伴手禮</button>
+            <button type="button" class="chip" data-mb-type="todo">尚未勾選</button>
+            <button type="button" class="chip" data-mb-type="done">已吃／已買</button>
+          </div>
+          <input type="search" id="mustbuy-search" class="mustbuy-search" placeholder="搜尋品項（如：烏龍、和三盆、毛巾、45天…）" />
+        </div>
+      </div>
+
+      <div id="mustbuy-regions-wrap" class="mustbuy-regions-wrap"></div>
+    </section>
+
+    <!-- TAB 4: 住宿、租車與機票憑證 -->
+    <section id="tab-bookings" class="tab-panel">
+      <div class="section-head">
+        <div>
+          <h3>機票・住宿・租車預約憑證中心</h3>
+          <p class="muted">點擊任何「預約號／確認碼」按鈕即可一鍵複製，出國辦理入住或取車時快速出示。</p>
+        </div>
+      </div>
+
+      <!-- 機票卡片 -->
+      <div id="flight-booking-card" class="card flight-card"></div>
+
+      <!-- 住宿列表 -->
+      <h4 class="subsection-title">住宿訂房資訊（7 晚全數訂齊）</h4>
+      <div id="stays-grid" class="bookings-grid"></div>
+
+      <!-- 租車列表 -->
+      <h4 class="subsection-title">租車資訊（Budget 本島自駕 ＋ ORIX 小豆島）</h4>
+      <div id="cars-grid" class="bookings-grid"></div>
+    </section>
+
+    <!-- TAB 5: 票券預約・待辦清單 & 費用換算 -->
+    <section id="tab-planner" class="tab-panel">
+      <section class="card" style="margin-bottom: 20px;">
+        <div class="card-header-row">
+          <div>
+            <h3>票券預約 ＆ 門票／必訂餐廳追蹤</h3>
+            <p class="muted">點擊狀態按鈕即可切換「待處理 / 已預約 / 現場購票」，協助全家掌握購票進度。</p>
+          </div>
+          <span id="ticket-progress-badge" class="badge badge-warm">追蹤中</span>
+        </div>
+        <div id="tickets-grid" class="tickets-grid"></div>
+      </section>
+
+      <div class="planner-grid">
+        <!-- 左：行前待確認與家族待辦 -->
+        <section class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>行前待確認 &amp; 準備清單</h3>
+              <p class="muted">勾選進度會自動儲存於此瀏覽器</p>
+            </div>
+            <span id="todo-progress-badge" class="badge badge-indigo">0 / 0</span>
+          </div>
+
+          <div class="todo-filters">
+            <button type="button" class="chip is-active" data-todo-filter="all">全部</button>
+            <button type="button" class="chip" data-todo-filter="pending">待處理</button>
+            <button type="button" class="chip" data-todo-filter="done">已完成</button>
+          </div>
+
+          <form id="todo-add-form" class="inline-form">
+            <input type="text" id="todo-new-input" placeholder="新增全家待辦事項（例如：領取日幣現金、買 eSIM…）" required />
+            <button type="submit" class="btn-primary btn-sm">新增</button>
+          </form>
+
+          <ul id="todo-list" class="todo-list"></ul>
+        </section>
+
+        <!-- 右：匯率換算 + 已訂費用總覽 + 現地記帳 -->
+        <div class="planner-right-col">
+          <section class="card">
+            <div class="card-header-row">
+              <div>
+                <h3>即時日圓 ↔ 台幣換算（4 人分攤）</h3>
+                <p class="muted">可自訂匯率，快速估算總額與每人平均花費</p>
+              </div>
+              <label class="rate-input-wrap">
+                <span>1 JPY ≈</span>
+                <input type="number" id="fx-rate" step="0.001" min="0.1" max="0.5" value="0.215" />
+                <span>TWD</span>
+              </label>
+            </div>
+
+            <div class="converter-box">
+              <div class="conv-field">
+                <label for="conv-jpy">日圓（¥ JPY）</label>
+                <input type="number" id="conv-jpy" value="10000" min="0" step="100" />
+              </div>
+              <div class="conv-arrow" aria-hidden="true">⇄</div>
+              <div class="conv-field">
+                <label for="conv-twd">台幣（NT$ TWD）</label>
+                <input type="number" id="conv-twd" value="2150" min="0" step="10" />
+              </div>
+            </div>
+            <div id="conv-per-person" class="conv-per-person"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header-row">
+              <div>
+                <h3>已預訂費用總覽</h3>
+                <p class="muted">依文件內已確認機票、住宿、租車與參考過路費彙整</p>
+              </div>
+            </div>
+            <div id="booked-costs-table" class="costs-table"></div>
+            <div id="booked-costs-summary" class="costs-summary"></div>
+          </section>
+
+          <section class="card">
+            <div class="card-header-row">
+              <div>
+                <h3>現場記帳隨手記（餐飲・門票・停車・伴手禮）</h3>
+                <p class="muted">旅途中可隨時記錄，自動加總</p>
+              </div>
+            </div>
+
+            <form id="expense-add-form" class="expense-form">
+              <input type="text" id="exp-title" placeholder="項目名稱（如：骨付鳥晚餐）" required />
+              <input type="number" id="exp-amount" placeholder="日圓金額 ¥" min="1" required />
+              <select id="exp-day">
+                <option value="Day 1">Day 1</option>
+                <option value="Day 2">Day 2</option>
+                <option value="Day 3">Day 3</option>
+                <option value="Day 4">Day 4</option>
+                <option value="Day 5">Day 5</option>
+                <option value="Day 6">Day 6</option>
+                <option value="Day 7">Day 7</option>
+                <option value="Day 8">Day 8</option>
+              </select>
+              <button type="submit" class="btn-primary btn-sm">記一筆</button>
+            </form>
+
+            <ul id="expense-list" class="expense-list"></ul>
+            <div id="expense-total" class="expense-total"></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="illustrations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
