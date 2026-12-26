@@ -483,12 +483,15 @@
   </main>
 
   <footer class="site-footer">
+    <span id="sync-status-pill" class="sync-pill">⚪ 本機模式（未綁定雲端）</span>
     <button type="button" class="btn-ghost" id="btn-export-json">匯出個人紀錄（JSON）</button>
     <button type="button" class="btn-ghost" id="btn-print">列印 / 另存 PDF</button>
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
   <script src="data.js"></script>
   <script src="illustrations.js"></script>
   <script src="app.js"></script>
