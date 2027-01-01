@@ -263,6 +263,18 @@
                 });
               }
             });
+            // 補齊新增的預設站點（例如途中可停休息站），避免被舊雲端快照覆蓋掉
+            DATA.days.forEach((d) => {
+              const list = remote.eventsByDay[d.day];
+              if (!Array.isArray(list)) return;
+              const existingIds = new Set(list.map((e) => e && e.id));
+              d.events.forEach((baseEv, baseIdx) => {
+                if (!existingIds.has(baseEv.id) && baseEv.id.includes("-stop")) {
+                  const insertPos = Math.min(baseIdx, list.length);
+                  list.splice(insertPos, 0, structuredClone(baseEv));
+                }
+              });
+            });
             state.eventsByDay = remote.eventsByDay;
           }
           if (Array.isArray(remote.tickets)) state.tickets = remote.tickets;
@@ -838,17 +850,6 @@
               ${dayData.transitLegs.map((leg) => `<li>${escapeHtml(leg)}</li>`).join("")}
             </ul>
           </div>
-
-          ${
-            Array.isArray(dayData.restStops) && dayData.restStops.length
-              ? `<div class="note-box" style="margin-bottom:14px;">
-                  <h4>🍓 沿路休息站停留點（SA／PA／道の駅）</h4>
-                  <ul class="bullet-list">
-                    ${dayData.restStops.map((rs) => `<li>${escapeHtml(rs)}</li>`).join("")}
-                  </ul>
-                </div>`
-              : ""
-          }
 
           <div class="timeline-filters">
             <div class="filter-group" id="timeline-cat-filters">
