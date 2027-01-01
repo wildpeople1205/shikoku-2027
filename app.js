@@ -257,6 +257,9 @@
                   if (ev && Array.isArray(ev.options)) {
                     ev.options = ev.options.filter(Boolean);
                   }
+                  if (ev && ev.id === "d4-7" && typeof ev.detail === "string" && ev.detail.includes("21732491")) {
+                    ev.detail = "2 間 Twin Premium（確認號 22004003 / 85450352），停車 ¥1,500／日。";
+                  }
                 });
               }
             });
@@ -835,6 +838,17 @@
               ${dayData.transitLegs.map((leg) => `<li>${escapeHtml(leg)}</li>`).join("")}
             </ul>
           </div>
+
+          ${
+            Array.isArray(dayData.restStops) && dayData.restStops.length
+              ? `<div class="note-box" style="margin-bottom:14px;">
+                  <h4>🍓 沿路休息站停留點（SA／PA／道の駅）</h4>
+                  <ul class="bullet-list">
+                    ${dayData.restStops.map((rs) => `<li>${escapeHtml(rs)}</li>`).join("")}
+                  </ul>
+                </div>`
+              : ""
+          }
 
           <div class="timeline-filters">
             <div class="filter-group" id="timeline-cat-filters">
